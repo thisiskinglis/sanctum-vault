@@ -142,6 +142,22 @@ brand.textContent=SANCTUM.brand; vaultName.textContent=SANCTUM.vaultName;
 monthImage.src=live.image; vaultTopic.textContent=live.topic; price.textContent=SANCTUM.bookingPrice+" · 1:1";
 youStatus.textContent=live.label+" is open: "+live.topic;
 
+// access gate: code lives in config.js, change monthly
+function checkGate(){
+  if(localStorage.getItem("sanctum-code")===(SANCTUM.accessCode||"").toUpperCase()){
+    gate.style.display="none";
+  }
+}
+gateBtn.onclick=()=>{
+  const v=gateInput.value.trim().toUpperCase();
+  if(v===(SANCTUM.accessCode||"").toUpperCase()){
+    localStorage.setItem("sanctum-code",v); gate.style.display="none";
+  } else gateMsg.textContent="That code isn't this month's. Check your email.";
+};
+gateInput.addEventListener("keydown",e=>{if(e.key==="Enter")gateBtn.onclick()});
+checkGate();
+
+
 // page router
 function go(name){
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+name));
@@ -179,17 +195,3 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.hidden=true}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
-// access gate: code lives in config.js, change monthly
-function checkGate(){
-  if(localStorage.getItem("sanctum-code")===(SANCTUM.accessCode||"").toUpperCase()){
-    gate.style.display="none";
-  }
-}
-gateBtn.onclick=()=>{
-  const v=gateInput.value.trim().toUpperCase();
-  if(v===(SANCTUM.accessCode||"").toUpperCase()){
-    localStorage.setItem("sanctum-code",v); gate.style.display="none";
-  } else gateMsg.textContent="That code isn't this month's. Check your email.";
-};
-gateInput.addEventListener("keydown",e=>{if(e.key==="Enter")gateBtn.onclick()});
-checkGate();
