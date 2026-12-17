@@ -1,4 +1,11 @@
-# Sanctum Vault — your repo version
+# Sanctum Vault — your repo PWA
+
+This IS a real PWA: installable to home screen, own icon,
+opens full-screen, works offline. Members tap INSTALL THE VAULT
+(Android/Chrome) or Share > Add to Home Screen (iPhone).
+
+IMPORTANT: PWAs only install over HTTPS. GitHub Pages is HTTPS, fine.
+Opening index.html as a local file will NOT install.
 
 ## Each month, do only this
 1. Save the month image into `images/` with the name in config.js

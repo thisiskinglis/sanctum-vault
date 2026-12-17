@@ -3,6 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ancient Truths Sanctum — The Vault</title>
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Vault">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f2ead9;font-family:Montserrat,sans-serif;font-weight:300}
@@ -26,6 +33,7 @@ footer{padding:30px 6vw;color:#8d8268;font-size:12px;letter-spacing:.2em}
     <h1 id="topic"></h1>
     <p class="line" id="line"></p>
     <a class="btn" href="#workbook">ENTER THE WORKBOOK</a>
+    <button id="install" hidden>INSTALL THE VAULT</button>
   </div>
   <!-- THE BIG RIGHT PLACEHOLDER. Image comes from config.js -->
   <img id="monthImage" alt="This month in the Sanctum">
@@ -56,4 +64,7 @@ prompts.innerHTML=live.prompts.map((p,i)=>`<label>${p.toUpperCase()}</label><tex
 live.prompts.forEach((_,i)=>{const el=document.getElementById("a"+i);el.value=localStorage.getItem(live.key+"-"+i)||""});
 save.onclick=()=>{live.prompts.forEach((_,i)=>localStorage.setItem(live.key+"-"+i,document.getElementById("a"+i).value));saved.textContent="Saved."};
 book.onclick=()=>{const t=encodeURIComponent(`Sanctum 1:1 request (${live.label}: ${live.topic})\nPreferred: ${when.value}\nNote: ${note.value}`);location.href=`https://wa.me/${SANCTUM.whatsapp}?text=${t}`};
+let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;install.hidden=false});
+install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.hidden=true}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
