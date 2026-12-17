@@ -60,9 +60,9 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
 <!-- KEY PAGE -->
 <main class="page" id="page-key"><div class="wrap hero">
   <div>
-    <div class="kicker" id="monthLabel"></div>
-    <h1 id="topic"></h1>
-    <p class="line" id="line"></p>
+    <div class="kicker">Welcome</div>
+    <h1>THE SANCTUM VAULT</h1>
+    <p class="line">Stop doing that shit to yourself, dahling.</p>
     <button class="btn" data-go="vault">ENTER THE VAULT</button>
     <button class="btn ghost" id="install" hidden>INSTALL APP</button>
   </div>
@@ -81,9 +81,13 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
     <img id="wallpaperImg" alt="January wallpaper" style="width:100%;max-width:340px;display:block;margin:20px 0;border:1px solid #3a3222">
     <a class="btn" id="wallpaperDl" download>DOWNLOAD WALLPAPER</a>
   </div>
-  <div class="kicker" style="margin-top:44px">Workbook</div>
-  <div id="prompts"></div>
-  <button class="btn" id="save">SAVE</button> <span id="saved" class="small"></span>
+  <div class="card">
+    <div class="kicker">Workbook</div>
+    <h2 style="font-size:32px" id="wbTitle"></h2>
+    <p class="small">Fillable PDF. Download it, write in it, keep it. Yours.</p>
+    <a class="btn" id="wbOpen" target="_blank" rel="noopener">OPEN WORKBOOK</a>
+    <a class="btn ghost" id="wbDl" download>DOWNLOAD</a>
+  </div>
 </div></main>
 
 <!-- SHELF PAGE -->
@@ -123,7 +127,6 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
 const now=new Date(), ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
 const live=[...SANCTUM.months].filter(m=>m.key<=ym).pop()||SANCTUM.months[0];
 brand.textContent=SANCTUM.brand; vaultName.textContent=SANCTUM.vaultName;
-monthLabel.textContent=live.label; topic.textContent=live.topic; line.textContent=live.line;
 monthImage.src=live.image; vaultTopic.textContent=live.topic; price.textContent=SANCTUM.bookingPrice+" · 1:1";
 youStatus.textContent=live.label+" is open: "+live.topic;
 
@@ -144,10 +147,9 @@ lightbox.onclick=()=>lightbox.classList.remove("on");
 if(live.wallpaper){wallpaperImg.src=live.wallpaper;wallpaperDl.href=live.wallpaper}
 wallpaperImg.onerror=()=>{wallpaperImg.style.display="none";wallpaperDl.textContent="WALLPAPER NOT FOUND: "+live.wallpaper};
 
-// workbook
-prompts.innerHTML=live.prompts.map((p,i)=>`<label>${p}</label><textarea rows="6" id="a${i}"></textarea>`).join("");
-live.prompts.forEach((_,i)=>{const el=document.getElementById("a"+i);el.value=localStorage.getItem(live.key+"-"+i)||""});
-save.onclick=()=>{live.prompts.forEach((_,i)=>localStorage.setItem(live.key+"-"+i,document.getElementById("a"+i).value));saved.textContent=" Saved."};
+// workbook PDF
+wbTitle.textContent=live.label+" Workbook";
+if(live.workbook){wbOpen.href=live.workbook;wbDl.href=live.workbook}
 
 // shelf
 shelfList.innerHTML=SANCTUM.months.map(m=>{
