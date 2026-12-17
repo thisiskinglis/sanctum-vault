@@ -194,7 +194,10 @@ book.onclick=()=>{const t=encodeURIComponent(`Sanctum 1:1 request (${live.label}
 // install + PWA
 let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;install.hidden=false;gateInstall.hidden=false});
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)gateIos.hidden=false;
-async function doInstall(){if(deferred){deferred.prompt();await deferred.userChoice;install.hidden=true;gateInstall.hidden=true}}
+async function doInstall(){
+  if(deferred){deferred.prompt();await deferred.userChoice;install.hidden=true;gateInstall.hidden=true}
+  else gateMsg.textContent="Open this link in normal Chrome (not incognito), or on your phone, to download the app.";
+}
 install.onclick=doInstall; gateInstall.onclick=doInstall;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
