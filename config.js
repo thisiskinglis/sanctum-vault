@@ -13,7 +13,7 @@ window.SANCTUM = {
 
   months: [
     {
-      key: "2026-01",              // year-month. Goes live 1 Jan 2026
+      key: "2027-01",              // year-month. Goes live 1 Jan 2027
       label: "January",
       topic: "The Unravelling",
       line: "What came undone, and what it was protecting.",
@@ -25,7 +25,7 @@ window.SANCTUM = {
       ]
     },
     {
-      key: "2026-02",
+      key: "2027-02",
       label: "February",
       topic: "EDIT ME: February topic",
       line: "EDIT ME: one line about February.",
