@@ -15,9 +15,19 @@ window.SANCTUM = {
     {
       key: "2027-01",              // year-month. Goes live 1 Jan 2027
       label: "January",
-      topic: "THE FAWN & THE FALSE YES",
-      line: "People-pleasing, self-abandonment, and the hidden cost of keeping the peace",
+      topic: "The Unravelling",
+      line: "What came undone, and what it was protecting.",
       image: "images/january.jpg", // <-- save your image with THIS name
+      wallpaper: "images/wallpaper-january.jpg",
+      cards: [
+        "images/cards/january-1.jpg",
+        "images/cards/january-2.jpg",
+        "images/cards/january-3.jpg",
+        "images/cards/january-4.jpg",
+        "images/cards/january-5.jpg",
+        "images/cards/january-6.jpg",
+        "images/cards/january-7.jpg"
+      ],
       prompts: [
         "What happened?",
         "What did I do on autopilot?",
