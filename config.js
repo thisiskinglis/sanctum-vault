@@ -1,0 +1,42 @@
+// ============================================================
+//  EDIT THIS FILE EACH MONTH. THAT'S IT.
+//  1. Drop your image into the /images folder
+//  2. Add / edit the month below: topic, line, image filename
+//  3. Commit. The site auto-switches on the 1st of that month.
+// ============================================================
+
+window.SANCTUM = {
+  brand: "ANCIENT TRUTHS SANCTUM",
+  vaultName: "THE VAULT",
+  bookingPrice: "£65",
+  whatsapp: "27619757042", // bookings number, no + no spaces
+
+  months: [
+    {
+      key: "2026-01",              // year-month. Goes live 1 Jan 2026
+      label: "January",
+      topic: "The Unravelling",
+      line: "What came undone, and what it was protecting.",
+      image: "images/january.jpg", // <-- save your image with THIS name
+      prompts: [
+        "What happened?",
+        "What did I do on autopilot?",
+        "What do I want to try next time?"
+      ]
+    },
+    {
+      key: "2026-02",
+      label: "February",
+      topic: "EDIT ME: February topic",
+      line: "EDIT ME: one line about February.",
+      image: "images/february.jpg",
+      prompts: [
+        "What happened?",
+        "What did I do on autopilot?",
+        "What do I want to try next time?"
+      ]
+    }
+    // Copy a block above for March, April... change key, label,
+    // topic, line, image. Keep the comma between blocks.
+  ]
+};
