@@ -54,7 +54,19 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:90;display:none;align-items:center;justify-content:center;padding:5vw}
 #lightbox.on{display:flex}#lightbox img{max-width:100%;max-height:90vh;border:1px solid #3a3222}
 .small{color:var(--muted);font-size:13px;line-height:1.7}
+  #gate{position:fixed;inset:0;z-index:100;background:#050505;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{max-width:420px;width:100%;text-align:center}
+#gate input{text-align:center;letter-spacing:.3em;text-transform:uppercase;margin-top:24px}
+#gateMsg{color:#c98a8a;min-height:20px}
 </style></head><body>
+  <div id="gate"><div class="box">
+  <div class="kicker">Ancient Truths Sanctum</div>
+  <h1 style="font-size:48px">THE SANCTUM VAULT</h1>
+  <p class="line">Members only, dahling.</p>
+  <input id="gateInput" placeholder="THIS MONTH'S CODE" autocomplete="off">
+  <button class="btn" id="gateBtn" style="width:100%">ENTER</button>
+  <p class="small" id="gateMsg"></p>
+</div></div>
 <header><b id="brand"></b><span id="vaultName"></span></header>
 
 <!-- KEY PAGE -->
@@ -167,3 +179,17 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.hidden=true}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
+// access gate: code lives in config.js, change monthly
+function checkGate(){
+  if(localStorage.getItem("sanctum-code")===(SANCTUM.accessCode||"").toUpperCase()){
+    gate.style.display="none";
+  }
+}
+gateBtn.onclick=()=>{
+  const v=gateInput.value.trim().toUpperCase();
+  if(v===(SANCTUM.accessCode||"").toUpperCase()){
+    localStorage.setItem("sanctum-code",v); gate.style.display="none";
+  } else gateMsg.textContent="That code isn't this month's. Check your email.";
+};
+gateInput.addEventListener("keydown",e=>{if(e.key==="Enter")gateBtn.onclick()});
+checkGate();
