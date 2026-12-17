@@ -38,6 +38,10 @@ textarea:focus,input:focus{outline:1px solid var(--gold)}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,5,5,.96);backdrop-filter:blur(14px);border-top:1px solid #3a3222;padding-bottom:env(safe-area-inset-bottom)}
 nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);letter-spacing:.35em;font-size:11px;font-family:inherit;cursor:pointer}
 nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:22px 0}
+.cards img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid #3a3222;cursor:pointer;display:block;background:#111}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:90;display:none;align-items:center;justify-content:center;padding:5vw}
+#lightbox.on{display:flex}#lightbox img{max-width:100%;max-height:90vh;border:1px solid #3a3222}
 .small{color:var(--muted);font-size:13px;line-height:1.7}
 </style></head><body>
 <header><b id="brand"></b><span id="vaultName"></span></header>
@@ -59,6 +63,14 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
   <div class="kicker">The Vault · Workbook</div>
   <h2 id="vaultTopic"></h2>
   <p class="small">Write it plain. Nobody is grading your healing, dahling. Saved on this device.</p>
+  <div class="kicker" style="margin-top:44px">This Month's Cards</div>
+  <div class="cards" id="cards"></div>
+  <div class="card">
+    <div class="kicker">Wallpaper</div>
+    <img id="wallpaperImg" alt="January wallpaper" style="width:100%;max-width:340px;display:block;margin:20px 0;border:1px solid #3a3222">
+    <a class="btn" id="wallpaperDl" download>DOWNLOAD WALLPAPER</a>
+  </div>
+  <div class="kicker" style="margin-top:44px">Workbook</div>
   <div id="prompts"></div>
   <button class="btn" id="save">SAVE</button> <span id="saved" class="small"></span>
 </div></main>
@@ -87,6 +99,7 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
   </div>
 </div></main>
 
+<div id="lightbox"><img alt="Card"></div>
 <nav class="bottom">
   <button data-nav="key" class="active">KEY</button>
   <button data-nav="vault">VAULT</button>
@@ -112,6 +125,13 @@ function go(name){
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>go(b.dataset.nav));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 go(["key","vault","shelf","you"].includes(location.hash.slice(1))?location.hash.slice(1):"key");
+
+// cards + wallpaper
+cards.innerHTML=(live.cards||[]).map((c,i)=>`<img src="${c}" alt="Card ${i+1}" onerror="this.remove()">`).join("");
+cards.querySelectorAll("img").forEach(img=>img.onclick=()=>{lightbox.querySelector("img").src=img.src;lightbox.classList.add("on")});
+lightbox.onclick=()=>lightbox.classList.remove("on");
+if(live.wallpaper){wallpaperImg.src=live.wallpaper;wallpaperDl.href=live.wallpaper}
+wallpaperImg.onerror=()=>wallpaperImg.closest(".card").style.display="none";
 
 // workbook
 prompts.innerHTML=live.prompts.map((p,i)=>`<label>${p}</label><textarea rows="6" id="a${i}"></textarea>`).join("");
