@@ -3,13 +3,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ancient Truths Sanctum — The Vault</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#050505">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="The Vault">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="icon" href="icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f2ead9;font-family:Montserrat,sans-serif;font-weight:300}
@@ -24,26 +17,35 @@ section{padding:5vh 6vw;border-top:1px solid #2a251c}
 label{display:block;letter-spacing:.25em;font-size:11px;margin:28px 0 10px;color:#b7a77f}
 textarea,input{width:100%;background:#0d0d0b;color:#f2ead9;border:1px solid #3a3222;padding:16px;font:inherit}
 button,a.btn{display:inline-block;margin-top:24px;background:#f2ead9;color:#050505;border:0;padding:16px 30px;letter-spacing:.25em;font-size:12px;cursor:pointer;text-decoration:none}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.shelf-item{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid #2a251c}
+.shelf-item span{color:#8d8268;letter-spacing:.25em;font-size:11px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,5,5,.94);backdrop-filter:blur(12px);border-top:1px solid #3a3222;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom a{padding:18px 0 16px;text-align:center;color:#8d8268;text-decoration:none;letter-spacing:.35em;font-size:11px}
+nav.bottom a.active{color:#f2ead9;box-shadow:inset 0 1px 0 #b7a77f}
 footer{padding:30px 6vw;color:#8d8268;font-size:12px;letter-spacing:.2em}
 </style></head><body>
 <header><span id="brand"></span><span id="vault"></span></header>
-<main class="hero">
+<main class="hero" id="key">
   <div>
     <div class="kicker" id="monthLabel"></div>
     <h1 id="topic"></h1>
     <p class="line" id="line"></p>
-    <a class="btn" href="#workbook">ENTER THE WORKBOOK</a>
-    <button id="install" hidden>INSTALL THE VAULT</button>
+    <a class="btn" href="#vault">ENTER THE WORKBOOK</a>
   </div>
   <!-- THE BIG RIGHT PLACEHOLDER. Image comes from config.js -->
   <img id="monthImage" alt="This month in the Sanctum">
 </main>
-<section id="workbook">
+<section id="vault">
   <div class="kicker">THE WORKBOOK</div>
   <div id="prompts"></div>
   <button id="save">SAVE IN THIS BROWSER</button> <span id="saved"></span>
 </section>
-<section>
+<section id="shelf">
+  <div class="kicker">THE SHELF</div>
+  <div id="shelfList"></div>
+</section>
+<section id="you">
   <div class="kicker">1:1 INTEGRATION</div>
   <h1 style="font-size:44px" id="price"></h1>
   <label>PREFERRED DAY / TIME</label><input id="when" placeholder="e.g. Thursday evening">
@@ -51,6 +53,12 @@ footer{padding:30px 6vw;color:#8d8268;font-size:12px;letter-spacing:.2em}
   <button id="book">REQUEST ON WHATSAPP</button>
 </section>
 <footer>ANCIENT TRUTHS SANCTUM · THE VAULT</footer>
+<nav class="bottom">
+  <a href="#key" data-nav="key" class="active">KEY</a>
+  <a href="#vault" data-nav="vault">VAULT</a>
+  <a href="#shelf" data-nav="shelf">SHELF</a>
+  <a href="#you" data-nav="you">YOU</a>
+</nav>
 <script src="config.js"></script>
 <script>
 // Auto-pick: latest month whose 1st has arrived. Future months stay hidden.
@@ -64,7 +72,4 @@ prompts.innerHTML=live.prompts.map((p,i)=>`<label>${p.toUpperCase()}</label><tex
 live.prompts.forEach((_,i)=>{const el=document.getElementById("a"+i);el.value=localStorage.getItem(live.key+"-"+i)||""});
 save.onclick=()=>{live.prompts.forEach((_,i)=>localStorage.setItem(live.key+"-"+i,document.getElementById("a"+i).value));saved.textContent="Saved."};
 book.onclick=()=>{const t=encodeURIComponent(`Sanctum 1:1 request (${live.label}: ${live.topic})\nPreferred: ${when.value}\nNote: ${note.value}`);location.href=`https://wa.me/${SANCTUM.whatsapp}?text=${t}`};
-let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;install.hidden=false});
-install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.hidden=true}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
