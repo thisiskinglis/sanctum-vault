@@ -8,7 +8,6 @@
 window.SANCTUM = {
   brand: "ANCIENT TRUTHS SANCTUM",
   vaultName: "THE VAULT",
-  bookingPrice: "£65",
   whatsapp: "27619757042", // bookings number, no + no spaces
     accessCode: "FAWN2027", // <-- CHANGE THIS EACH MONTH, email it to paying members
 
