@@ -89,6 +89,13 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
     <h1>THE SANCTUM VAULT</h1>
     <p class="line">Stop doing that shit to yourself, dahling.</p>
     <button class="btn" data-go="vault">ENTER THE VAULT</button>
+    <div class="card" style="text-align:left">
+      <div class="kicker">Today's Card</div>
+      <p class="small">One card. Yours for today, dahling.</p>
+      <img id="dailyImg" alt="Today's card" style="width:100%;max-width:300px;display:none;margin:20px auto;border:1px solid #3a3222">
+      <button class="btn" id="dailyBtn" style="width:100%">PULL MY CARD</button>
+    </div>
+    
         <div class="card" style="text-align:left">
       <div class="kicker">Sign Log</div>
       <p class="small">Saw something? Log it before you talk yourself out of it.</p>
@@ -296,6 +303,15 @@ if(localStorage.getItem("sanctum-birthdate")){
 };
 function updateMeaning(){ signMeaning.textContent = signMeanings[signType.value] || ""; }
 signType.onchange = updateMeaning; updateMeaning();
+  // daily card pull: personal by birthdate + date, same all day
+dailyBtn.onclick = () => {
+  const seedStr = (localStorage.getItem("sanctum-birthdate")||"vault") + new Date().toDateString();
+  let seed = 0; for(const ch of seedStr) seed = (seed*31 + ch.charCodeAt(0)) >>> 0;
+  const n = (seed % 10) + 1;
+  dailyImg.src = "images/daily/daily-" + n + ".jpg";
+  dailyImg.style.display = "block";
+  dailyBtn.textContent = "THIS IS YOUR CARD TODAY";
+};
 // sign log
 let signs = JSON.parse(localStorage.getItem("sanctum-signs") || "[]");
 function renderSigns(){
