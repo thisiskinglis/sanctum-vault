@@ -244,5 +244,11 @@ async function doInstall(){
   else gateMsg.textContent="Open this link in normal Chrome (not incognito), or on your phone, to download the app.";
 }
 gateInstall.onclick=doInstall;
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg => reg.update());
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(refreshing) return; refreshing=true; location.reload();
+  });
+}
 </script></body></html>
