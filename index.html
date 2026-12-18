@@ -94,6 +94,7 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
         <option>Deja Vu</option>
         <option>Other</option>
       </select>
+      <p class="small" id="signMeaning" style="margin-top:14px"></p>
       <label>What happened?</label>
       <input id="signNote" placeholder="One line, plain">
       <button class="btn" id="signAdd" style="width:100%">LOG THIS SIGN</button>
@@ -244,6 +245,17 @@ if(localStorage.getItem("sanctum-birthdate")){
   birthdate.value = localStorage.getItem("sanctum-birthdate");
   showSeal();
 }
+  const signMeanings = {
+  "11:11 / Number": "Numbers repeat when you're not listening the first time. Note what you were thinking in that exact second. That's the message, not the number itself.",
+  "Feather": "A feather is a soft confirmation. Someone / something is near. Don't chase it, just acknowledge it and carry on.",
+  "Dream": "Dreams show you what you're avoiding awake. Write the feeling first, the story second. The feeling is the truth.",
+  "Animal / Ladybug": "Animals cross your path on purpose. Ladybug especially: luck, protection, and a reminder to stop forcing. Let it land, let it leave.",
+  "Song": "A song that hits at the exact right line is not coincidence. Write down the lyric that stabbed you. That's your instruction.",
+  "Deja Vu": "Deja vu is a checkpoint. You've been here in spirit before. It means you're on a path you chose, not lost.",
+  "Other": "If it made you stop and notice, it counts. Your body noticed before your brain argued. Trust the stop."
+};
+function updateMeaning(){ signMeaning.textContent = signMeanings[signType.value] || ""; }
+signType.onchange = updateMeaning; updateMeaning();
 // sign log
 let signs = JSON.parse(localStorage.getItem("sanctum-signs") || "[]");
 function renderSigns(){
