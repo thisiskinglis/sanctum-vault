@@ -8,18 +8,21 @@
 window.SANCTUM = {
   brand: "ANCIENT TRUTHS SANCTUM",
   vaultName: "THE VAULT",
-  whatsapp: "27619757042", // bookings number, no + no spaces
-    accessCode: "FAWN2027", // <-- CHANGE THIS EACH MONTH, email it to paying members
+  bookingPrice: "SA & INTERNATIONAL RATES",
+  whatsapp: "27619757042",
+  accessCode: "FAWN2027",
 
   months: [
     {
-      key: "2027-01",              // year-month. Goes live 1 Jan 2027
+      key: "2027-01",
       label: "January",
       topic: "THE FAWN & THE FALSE YES",
       line: "People-pleasing, self-abandonment, and the hidden cost of keeping the peace.",
-      image: "images/january.jpg", // <-- save your image with THIS name
+      image: "images/january.jpg",
       wallpaper: "images/wallpaper-january.jpg",
       workbook: "files/workbook-january.pdf",
+      audio: "files/audio-january.mp3",
+      cardsCover: "images/cards/january-cover.jpg",
       cards: [
         "images/cards/january-1.jpg",
         "images/cards/january-2.jpg",
@@ -41,13 +44,24 @@ window.SANCTUM = {
       topic: "EDIT ME: February topic",
       line: "EDIT ME: one line about February.",
       image: "images/february.jpg",
+      wallpaper: "images/wallpaper-february.jpg",
+      workbook: "files/workbook-february.pdf",
+      audio: "files/audio-february.mp3",
+      cardsCover: "images/cards/february-cover.jpg",
+      cards: [
+        "images/cards/february-1.jpg",
+        "images/cards/february-2.jpg",
+        "images/cards/february-3.jpg",
+        "images/cards/february-4.jpg",
+        "images/cards/february-5.jpg",
+        "images/cards/february-6.jpg",
+        "images/cards/february-7.jpg"
+      ],
       prompts: [
         "What happened?",
         "What did I do on autopilot?",
         "What do I want to try next time?"
       ]
     }
-    // Copy a block above for March, April... change key, label,
-    // topic, line, image. Keep the comma between blocks.
   ]
 };
