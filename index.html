@@ -298,8 +298,11 @@ shelfList.innerHTML=SANCTUM.months.map(m=>{
   <h2 style="font-size:30px">${m.topic}</h2><p class="small">${m.line}</p></div>`}).join("");
 
 // booking
-book.onclick=()=>{const t=encodeURIComponent(`Sanctum 1:1 request (${live.label}: ${live.topic})\nPreferred: ${when.value}\nNote: ${note.value}`);
-  location.href=`https://wa.me/${SANCTUM.whatsapp}?text=${t}`};
+book.onclick=()=>{
+  const name = localStorage.getItem("sanctum-name") || "";
+  const t = encodeURIComponent(`Hi Kaylee-Jane, ${name ? "it's " + name + ". " : ""}I'd like to request a Sanctum 1:1 Integration (${live.label}: ${live.topic}). My preferred day/time is: `);
+  location.href = `https://wa.me/${SANCTUM.whatsapp}?text=${t}`;
+};
 
 // install + PWA
 let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;gateInstall.hidden=false});
