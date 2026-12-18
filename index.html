@@ -246,13 +246,15 @@ if(localStorage.getItem("sanctum-birthdate")){
   showSeal();
 }
   const signMeanings = {
-  "11:11 / Number": "Numbers repeat when you're not listening the first time. Note what you were thinking in that exact second. That's the message, not the number itself.",
-  "Feather": "A feather is a soft confirmation. Someone / something is near. Don't chase it, just acknowledge it and carry on.",
-  "Dream": "Dreams show you what you're avoiding awake. Write the feeling first, the story second. The feeling is the truth.",
-  "Animal / Ladybug": "Animals cross your path on purpose. Ladybug especially: luck, protection, and a reminder to stop forcing. Let it land, let it leave.",
-  "Song": "A song that hits at the exact right line is not coincidence. Write down the lyric that stabbed you. That's your instruction.",
-  "Deja Vu": "Deja vu is a checkpoint. You've been here in spirit before. It means you're on a path you chose, not lost.",
-  "Other": "If it made you stop and notice, it counts. Your body noticed before your brain argued. Trust the stop."
+ const signMeanings = {
+  "11:11 / Number": "Numbers only repeat when you missed the whisper the first time. Freeze and capture the exact thought you were holding in that split second—the number is just the highlighter; your thought is the actual message.",
+  "Feather": "A feather is a quiet tap on the shoulder, proof that you are not walking this alone. Do not overanalyze it or force a bigger sign; simply nod in recognition, take a breath, and keep moving.",
+  "Dream": "Dreams are where your subconscious processes the truths you are too busy or guarded to face while awake. Record the raw emotion before you write down the plot—the storyline is just a metaphor, the feeling is the truth.",
+  "Ladybug": "Nature never crosses your path by accident. A ladybug arrives as a shield of luck and a gentle call to loosen your grip—stop forcing the outcome, let the moment land, and let it leave when it is ready.",
+  "Animal": "Nature never crosses your path by accident. Note what the animal was doing, not just that you saw it. Hunting, resting, crossing, calling—the behaviour is the message.",
+  "Song": "When a lyric cuts through the noise at the exact second you need it, that is alignment, not coincidence. Write down the exact line that hit your chest—that is your next instruction.",
+  "Deja Vu": "Deja vu is a spiritual checkpoint, a flash of memory from a timeline your soul already mapped out. It is not a glitch; it is proof that you are right on schedule, even when you feel lost.",
+  "Other": "If it made you pause, it counts. Your nervous system recognized the shift long before your logical mind could talk you out of it—trust the interruption."
 };
 function updateMeaning(){ signMeaning.textContent = signMeanings[signType.value] || ""; }
 signType.onchange = updateMeaning; updateMeaning();
