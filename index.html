@@ -23,10 +23,8 @@
 :root{--bg:#050505;--panel:#0d0d0b;--cream:#f2ead9;--muted:#a99c7d;--dim:#6f6450;--gold:#b7a77f;--line:#2a251c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--cream);font-family:Montserrat,sans-serif;font-weight:300;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:Montserrat,sans-serif;font-weight:300;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 html{scrollbar-width:none;-ms-overflow-style:none}
 ::-webkit-scrollbar{display:none;width:0;height:0}
-header{position:sticky;top:0;...
 header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:560px;margin:auto;background:rgba(5,5,5,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);letter-spacing:.32em;font-size:11px}
 header b{font-weight:500}header span{color:var(--muted)}
 .page{display:none;animation:fade .35s ease}.page.on{display:block}
@@ -71,6 +69,7 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
   <input id="gateInput" placeholder="THIS MONTH'S CODE" autocomplete="off">
   <button class="btn" id="gateBtn" style="width:100%">ENTER</button>
   <p class="small" id="gateMsg"></p>
+  <button class="btn ghost" id="gateInstall" hidden style="width:100%;margin-left:0">DOWNLOAD THE APP</button>
   <p class="small" id="gateIos" hidden>iPhone: tap Share, then Add to Home Screen.</p>
 </div></div>
 <header><b id="brand"></b><span id="vaultName"></span></header>
