@@ -62,7 +62,7 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
 </style></head><body>
 <div id="gate"><div class="box">
   <div class="kicker">Ancient Truths Sanctum</div>
-  <h1 style="font-size:48px">THE SANCTUM VAULT</h1>
+  <h1 style="font-size:48px">THE SANCTUM </h1>
   <p class="line">Members only, dahling.</p>
   <input id="gateInput" placeholder="THIS MONTH'S CODE" autocomplete="off">
   <button class="btn" id="gateBtn" style="width:100%">ENTER</button>
@@ -88,19 +88,37 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
   <div class="kicker">The Vault · Workbook</div>
   <h2 id="vaultTopic"></h2>
   <p class="small">Write it plain. Nobody is grading your healing, dahling. Saved on this device.</p>
-  <div class="kicker" style="margin-top:44px">This Month's Cards</div>
-  <div class="cards" id="cards"></div>
+
   <div class="card">
     <div class="kicker">Wallpaper</div>
     <img id="wallpaperImg" alt="January wallpaper" style="width:100%;max-width:340px;display:block;margin:20px 0;border:1px solid #3a3222">
     <a class="btn" id="wallpaperDl" download>DOWNLOAD WALLPAPER</a>
   </div>
+
   <div class="card">
     <div class="kicker">Workbook</div>
     <h2 style="font-size:32px" id="wbTitle"></h2>
     <p class="small">Fillable PDF. Download it, write in it, keep it. Yours.</p>
     <a class="btn" id="wbOpen" target="_blank" rel="noopener">OPEN WORKBOOK</a>
     <a class="btn ghost" id="wbDl" download>DOWNLOAD</a>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Your Birth Seal</div>
+    <p class="small">Enter your birthdate once. Your seal is yours.</p>
+    <label>Birthdate</label>
+    <input type="date" id="birthdate">
+    <button class="btn" id="sealBtn">REVEAL MY SEAL</button>
+    <img id="sealImg" alt="Your Birth Seal" style="width:100%;max-width:340px;display:none;margin:20px 0;border:1px solid #3a3222">
+    <p class="small" id="sealMsg"></p>
+    <a class="btn" id="sealDl" download style="display:none">DOWNLOAD MY SEAL</a>
+  </div>
+
+  <div class="card">
+    <div class="kicker">This Month's Cards</div>
+    <img id="cardsCover" alt="Open this month's cards" style="width:100%;max-width:340px;display:block;margin:20px 0;border:1px solid #3a3222;cursor:pointer">
+    <button class="btn" id="cardsToggle">OPEN THE SET</button>
+    <div class="cards" id="cards" style="display:none"></div>
   </div>
 </div></main>
 
@@ -179,6 +197,33 @@ wallpaperImg.onerror=()=>{wallpaperImg.style.display="none";wallpaperDl.textCont
 // workbook PDF
 wbTitle.textContent=live.label+" Workbook";
 if(live.workbook){wbOpen.href=live.workbook;wbDl.href=live.workbook}
+  // cards holder: one cover, tap to open set
+if(live.cards && live.cards[0]) cardsCover.src = live.cards[0];
+function toggleCards(){
+  const open = cards.style.display !== "none";
+  cards.style.display = open ? "none" : "grid";
+  cardsToggle.textContent = open ? "OPEN THE SET" : "CLOSE THE SET";
+}
+cardsCover.onclick = toggleCards;
+cardsToggle.onclick = toggleCards;
+
+// birth seal: jan-early / jan-late etc in seals/ folder
+const monthNames=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+function showSeal(){
+  if(!birthdate.value) return;
+  localStorage.setItem("sanctum-birthdate", birthdate.value);
+  const d = new Date(birthdate.value + "T12:00:00");
+  const file = "seals/" + monthNames[d.getMonth()] + "-" + (d.getDate() <= 15 ? "early" : "late") + ".jpg";
+  sealImg.src = file; sealDl.href = file;
+  sealImg.style.display = "block"; sealDl.style.display = "inline-block";
+  sealMsg.textContent = "";
+  sealImg.onerror = () => { sealImg.style.display="none"; sealDl.style.display="none"; sealMsg.textContent="Your seal is being prepared, dahling."; };
+}
+sealBtn.onclick = showSeal;
+if(localStorage.getItem("sanctum-birthdate")){
+  birthdate.value = localStorage.getItem("sanctum-birthdate");
+  showSeal();
+}
 
 // shelf
 shelfList.innerHTML=SANCTUM.months.map(m=>{
