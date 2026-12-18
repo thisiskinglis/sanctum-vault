@@ -118,6 +118,14 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
   <div class="kicker">The Vault · Workbook</div>
   <h2 id="vaultTopic"></h2>
   <p class="small">Write it plain. No is grading your healing, dahling. Saved on this device.</p>
+  
+    <div class="card">
+    <div class="kicker">Listen</div>
+    <h2 style="font-size:32px" id="audioTitle"></h2>
+    <p class="small">Monthly audio teaching on this month's theme. Listen here, or download and keep it.</p>
+    <audio id="audioPlayer" controls style="width:100%;margin:20px 0"></audio>
+    <a class="btn ghost" id="audioDl" download style="margin-left:0">DOWNLOAD AUDIO</a>
+  </div>
 
   <div class="card">
     <div class="kicker">Wallpaper</div>
@@ -252,6 +260,10 @@ function toggleCards(){
 }
 cardsCover.onclick = toggleCards;
 cardsToggle.onclick = toggleCards;
+
+// monthly audio
+audioTitle.textContent = live.label + " Audio: " + live.topic;
+if(live.audio){ audioPlayer.src = live.audio; audioDl.href = live.audio; }
 
 // birth seal: jan-early / jan-late etc in seals/ folder
 const monthNames=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
