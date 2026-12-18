@@ -81,6 +81,24 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
     <h1>THE SANCTUM VAULT</h1>
     <p class="line">Stop doing that shit to yourself, dahling.</p>
     <button class="btn" data-go="vault">ENTER THE VAULT</button>
+        <div class="card" style="text-align:left">
+      <div class="kicker">Sign Log</div>
+      <p class="small">Saw something? Log it before you talk yourself out of it.</p>
+      <label>Sign</label>
+      <select id="signType" style="width:100%;background:#080807;color:var(--cream);border:1px solid #3a3222;padding:16px;font:inherit">
+        <option>11:11 / Number</option>
+        <option>Feather</option>
+        <option>Dream</option>
+        <option>Animal / Ladybug</option>
+        <option>Song</option>
+        <option>Deja Vu</option>
+        <option>Other</option>
+      </select>
+      <label>What happened?</label>
+      <input id="signNote" placeholder="One line, plain">
+      <button class="btn" id="signAdd" style="width:100%">LOG THIS SIGN</button>
+      <div id="signList" style="margin-top:20px"></div>
+    </div>
   </div>
   <img id="monthImage" alt="This month in the Sanctum">
 </div></main>
@@ -226,6 +244,27 @@ if(localStorage.getItem("sanctum-birthdate")){
   birthdate.value = localStorage.getItem("sanctum-birthdate");
   showSeal();
 }
+// sign log
+let signs = JSON.parse(localStorage.getItem("sanctum-signs") || "[]");
+function renderSigns(){
+  signList.innerHTML = signs.length ? signs.map((s,i)=>
+    `<p class="small" style="border-top:1px solid var(--line);padding:12px 0;margin:0">
+      <span style="color:var(--gold)">${s.date} · ${s.type}</span><br>${s.note}
+      <span data-del="${i}" style="float:right;cursor:pointer;color:var(--dim)">✕</span>
+    </p>`).join("") : `<p class="small">No signs logged yet, dahling.</p>`;
+  signList.querySelectorAll("[data-del]").forEach(x=>x.onclick=()=>{
+    signs.splice(+x.dataset.del,1);
+    localStorage.setItem("sanctum-signs",JSON.stringify(signs));
+    renderSigns();
+  });
+}
+signAdd.onclick=()=>{
+  if(!signNote.value.trim()) return;
+  signs.unshift({type:signType.value, note:signNote.value.trim(), date:new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"short"})});
+  localStorage.setItem("sanctum-signs",JSON.stringify(signs));
+  signNote.value=""; renderSigns();
+};
+renderSigns();
 
 // shelf
 shelfList.innerHTML=SANCTUM.months.map(m=>{
