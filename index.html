@@ -171,7 +171,7 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
     <input id="nameInput" placeholder="What should the Vault call you?">
     <label style="text-align:left">Your photo</label>
     <input type="file" id="photoInput" accept="image/*">
-    <button class="btn" id="profileSave" style="width:100%">SAVE MY VAULT</button>
+    <button class="btn" id="profileSave" style="width:100%">SAVE</button>
   </div>
   <h2>1:1 Integration</h2>
    <div class="card">
@@ -303,6 +303,36 @@ signAdd.onclick=()=>{
   signNote.value=""; renderSigns();
 };
 renderSigns();
+  // profile: name + photo, saved on device
+function renderProfile(){
+  const name = localStorage.getItem("sanctum-name") || "";
+  const photo = localStorage.getItem("sanctum-photo") || "";
+  if(name){ profileName.textContent = name; nameInput.value = name; profileInitial.textContent = name[0].toUpperCase(); }
+  if(photo){ profileImg.src = photo; profileImg.style.display="block"; profileInitial.style.display="none"; }
+  const count = JSON.parse(localStorage.getItem("sanctum-signs")||"[]").length;
+  profileSub.textContent = count ? count + (count===1?" sign":" signs") + " logged in your Vault." : "Make it yours, dahling.";
+}
+profileSave.onclick = () => {
+  if(nameInput.value.trim()) localStorage.setItem("sanctum-name", nameInput.value.trim());
+  renderProfile();
+  profileSave.textContent = "SAVED ✓";
+  setTimeout(()=> profileSave.textContent = "SAVE", 2000);
+};
+photoInput.onchange = () => {
+  const file = photoInput.files[0]; if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    const size = 400, scale = size / Math.min(img.width, img.height);
+    c.width = img.width*scale; c.height = img.height*scale;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    localStorage.setItem("sanctum-photo", c.toDataURL("image/jpeg",0.82));
+    renderProfile();
+  };
+  img.src = URL.createObjectURL(file);
+};
+renderProfile();
+
 
 // shelf
 shelfList.innerHTML=SANCTUM.months.map(m=>{
