@@ -1,14 +1,36 @@
-// Sanctum Vault service worker
-// config.js + images = NETWORK FIRST, so your monthly edit
-// shows immediately and never gets stuck in cache.
-// App shell = cache first, so it opens offline like a real app.
-const CACHE="sanctum-vault-v13";
-const SHELL=["./","./index.html","./manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
-self.addEventListener("fetch",e=>{
-  const url=new URL(e.request.url);
-  const fresh=url.pathname.endsWith("config.js")||url.pathname.includes("/images/");
-  if(fresh){e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));return}
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
+const CACHE = "sanctum-v2";
+
+self.addEventListener("install", e => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  const isCode = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css") || url.pathname.endsWith("/");
+
+  if (isCode) {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
+  } else {
+    e.respondWith(
+      caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+        return res;
+      }))
+    );
+  }
 });
