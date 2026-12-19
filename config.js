@@ -41,8 +41,8 @@ window.SANCTUM = {
     {
       key: "2027-02",
       label: "February",
-      topic: "EDIT ME: February topic",
-      line: "EDIT ME: one line about February.",
+            topic: "THE ATTACHMENT LOOP",
+      line: "Month 02 — The ghost of what could be. Relational projection, familiar ache, and the difference between being drawn to someone and being met by them.",
       image: "images/february.jpg",
       wallpaper: "images/wallpaper-february.jpg",
       workbook: "files/workbook-february.pdf",
