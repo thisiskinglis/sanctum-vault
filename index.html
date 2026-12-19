@@ -88,6 +88,22 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
     <div class="kicker">Welcome</div>
     <h1>THE SANCTUM VAULT</h1>
     <p class="line">Stop doing that shit to yourself, dahling.</p>
+    <div class="card" style="text-align:left">
+  <div class="kicker">Welcome Home</div>
+  <p class="line">Stop doing that shit to yourself, dahling. Sit. Breathe. I have got you for this minute.</p>
+  <audio controls style="width:100%;margin-top:18px" src="audio/welcome.mp3"></audio>
+  <label>Tell me the real thing today</label>
+  <input id="realThing" placeholder="One sentence. No fine kak.">
+  <button class="btn" id="realThingBtn" style="width:100%">HEAR ME</button>
+  <p class="small" id="realThingMsg"></p>
+</div>
+
+<div class="card" style="text-align:center">
+  <div class="kicker">Held</div>
+  <p class="small">Press and hold. Stay with me for 60 seconds.</p>
+  <button class="btn" id="holdBtn" style="width:100%;touch-action:none">HOLD. I AM HERE.</button>
+  <p class="small" id="holdMsg"></p>
+</div>
     <button class="btn" data-go="vault">ENTER THE VAULT</button>
     <div class="card" style="text-align:left">
       <div class="kicker">Today's Card</div>
@@ -174,6 +190,18 @@ nav.bottom button.active{color:var(--cream);box-shadow:inset 0 1px 0 var(--gold)
   <div class="kicker">The Shelf</div>
   <h2>What has opened, what is coming.</h2>
   <div class="shelf" id="shelfList"></div>
+  <div class="card">
+  <div class="kicker">Between Us</div>
+  <h2 style="font-size:32px">What you all told me this month</h2>
+  <div id="monthlyThemes"></div>
+</div>
+
+<div class="card">
+  <div class="kicker">Private Truth Room</div>
+  <p class="line">Want me in your head properly?</p>
+  <p class="small">Limited spots. Truth, not baby food. Members get first access.</p>
+  <button class="btn" id="privateBtn" style="width:100%">REQUEST PRIVATE</button>
+</div>
 </div></main>
 
 <!-- YOU PAGE -->
@@ -362,6 +390,63 @@ photoInput.onchange = () => {
   img.src = URL.createObjectURL(file);
 };
 renderProfile();
+
+// heard: real thing
+const savedReal = localStorage.getItem("sanctum-real-thing");
+if(savedReal){
+  realThing.value = savedReal;
+  realThingMsg.textContent = "Heard. Now come in.";
+}
+realThingBtn.onclick = () => {
+  if(!realThing.value.trim()) return;
+  localStorage.setItem("sanctum-real-thing", realThing.value.trim());
+  realThingMsg.textContent = "Heard. Now come in.";
+};
+
+// held: press and hold 60 seconds
+let holdTimer, holdStart;
+function stopHold(done){
+  clearInterval(holdTimer);
+  document.body.style.filter = "";
+  holdBtn.textContent = "HOLD. I AM HERE.";
+  holdMsg.textContent = done ? "There you are. Held." : "Again, dahling. Stay.";
+}
+holdBtn.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  holdStart = Date.now();
+  document.body.style.filter = "brightness(.55)";
+  holdMsg.textContent = "Breathe with me.";
+  holdTimer = setInterval(() => {
+    const left = 60 - Math.floor((Date.now() - holdStart) / 1000);
+    holdBtn.textContent = left > 0 ? left : "HELD";
+    if(left <= 0) stopHold(true);
+  }, 250);
+});
+["pointerup","pointerleave","pointercancel"].forEach(ev =>
+  holdBtn.addEventListener(ev, () => {
+    if(Date.now() - holdStart < 60000) stopHold(false);
+  })
+);
+
+// monthly themes: edit these 5 lines monthly
+const monthlyThemeLines = [
+  "You are tired of being strong for everybody.",
+  "You miss someone you should not text.",
+  "Your body knew before your brain admitted it.",
+  "You want home, not more advice.",
+  "You are not fine, and you are done pretending."
+];
+monthlyThemes.innerHTML = monthlyThemeLines.map(t =>
+  `<p class="small" style="border-top:1px solid var(--line);padding:12px 0;margin:0">${t}</p>`
+).join("");
+
+// private truth room
+privateBtn.onclick = () => {
+  const name = localStorage.getItem("sanctum-name") || "";
+  const t = encodeURIComponent(`HOME. Hi Kaylee-Jane, ${name ? "it's " + name + ". " : ""}I want a Private Truth Room spot.`);
+  location.href = `https://wa.me/${SANCTUM.whatsapp}?text=${t}`;
+};
+
 
 
 // shelf
