@@ -82,15 +82,7 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 
 <div id="lightbox"><img alt="Card"></div>
 <nav class="bottom"><button data-nav="key" class="active">KEY</button><button data-nav="vault">VAULT</button><button data-nav="shelf">SHELF</button><button data-nav="you">YOU</button></nav>
-<script src="config.js">document.querySelectorAll(".sleek").forEach(p=>{
- const a=p.querySelector("audio"),b=p.querySelector("button"),t=p.querySelector(".track"),f=p.querySelector(".fill"),tm=p.querySelector(".time");
- const fmt=s=>isNaN(s)?"0:00":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
-  b.onclick=async()=>{document.querySelectorAll(".sleek audio").forEach(x=>{if(x!==a)x.pause()});if(!a.paused){a.pause();return}try{a.load();await a.play()}catch(e){tm.textContent="TAP AGAIN";console.log(e)}};
- a.onerror=()=>{tm.textContent="AUDIO ERROR"};
- a.onplay=()=>b.textContent="❚❚";a.onpause=a.onended=()=>b.textContent="▶";
- a.ontimeupdate=a.onloadedmetadata=()=>{f.style.width=(a.duration?a.currentTime/a.duration*100:0)+"%";tm.textContent=fmt(a.currentTime)+" / "+fmt(a.duration)};
- t.onclick=e=>{const r=t.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};
-});</script>
+<script src="config.js"></script>
 <script>
 const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
 const live=[...SANCTUM.months].filter(m=>m.key<=ym).pop()||SANCTUM.months[0];
@@ -141,4 +133,13 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)gateIos.hidden=false;
 gateInstall.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;gateInstall.hidden=true}else gateMsg.textContent="Open this link in normal Chrome (not incognito), or on your phone, to download the app."};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(reg=>reg.update());let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;location.reload()})}
+document.querySelectorAll(".sleek").forEach(p=>{
+ const a=p.querySelector("audio"),b=p.querySelector("button"),t=p.querySelector(".track"),f=p.querySelector(".fill"),tm=p.querySelector(".time");
+ const fmt=s=>isNaN(s)?"0:00":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ b.onclick=async()=>{document.querySelectorAll(".sleek audio").forEach(x=>{if(x!==a)x.pause()});if(!a.paused){a.pause();return}try{await a.play()}catch(e){tm.textContent="TAP AGAIN"}};
+ a.onerror=()=>{tm.textContent="AUDIO ERROR"};
+ a.onplay=()=>b.textContent="❚❚";a.onpause=a.onended=()=>b.textContent="▶";
+ a.ontimeupdate=a.onloadedmetadata=()=>{f.style.width=(a.duration?a.currentTime/a.duration*100:0)+"%";tm.textContent=fmt(a.currentTime)+" / "+fmt(a.duration)};
+ t.onclick=e=>{const r=t.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};
+});
 </script></body></html>
