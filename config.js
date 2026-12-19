@@ -18,6 +18,7 @@ window.SANCTUM = {
       label: "January",
       topic: "THE FAWN & THE FALSE YES",
       line: "People-pleasing, self-abandonment, and the hidden cost of keeping the peace.",
+      letter: "Dahling,\n\nIf you're here, you said yes when every part of you meant no. Again. Then you smiled, kept the peace, and came home angry at yourself for it.\n\nThat's the fawn. That's not kindness, that's self-abandonment with good manners.\n\nThis month we don't fix everybody else. We find the exact moment you leave yourself — and we stay.\n\nNo "I'm fine" nonsense. Write it plain. I built this Vault because I know that moment.\n\n— Kaylee-Jane",
       image: "images/january.jpg",
       wallpaper: "images/wallpaper-january.jpg",
       workbook: "files/workbook-january.pdf",
