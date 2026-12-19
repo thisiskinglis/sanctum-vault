@@ -30,6 +30,12 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 #gate{position:fixed;inset:0;z-index:100;background:#050505;display:flex;align-items:center;justify-content:center;padding:24px}#gate .box{max-width:420px;width:100%;text-align:center}#gate input{text-align:center;letter-spacing:.3em;text-transform:uppercase;margin-top:24px}#gateMsg{color:#c98a8a;min-height:20px}
 .small{color:var(--muted);font-size:13px;line-height:1.7}audio{width:100%;filter:invert(.9) hue-rotate(180deg)}
 .monthRow{border-top:1px solid var(--line);padding:16px 0}.monthRow h2{font-size:28px;margin:6px 0}
+  .sleek{display:flex;align-items:center;gap:16px;margin-top:20px}
+.sleek button{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--cream);font-size:15px;cursor:pointer}
+.sleek .track{flex:1;height:1px;background:#3a3222;position:relative;cursor:pointer}
+.sleek .fill{position:absolute;left:0;top:0;height:1px;background:var(--gold);width:0%}
+.sleek .time{font-size:11px;letter-spacing:.18em;color:var(--muted);min-width:78px;text-align:right}
+.sleek audio{display:none}
 </style></head><body>
 <div id="gate"><div class="box"><div class="kicker">Ancient Truths Sanctum</div><h1 style="font-size:48px">THE SANCTUM VAULT</h1><p class="line">Members only, dahling.</p>
 <div id="gateInstallWrap"><p class="small">Step 1: Download the app.<br>Step 2: Open it from your home screen and enter your code there.</p><button class="btn" id="gateInstall" hidden style="width:100%">DOWNLOAD THE APP</button><p class="small" id="gateIos" hidden>iPhone: tap Share, then Add to Home Screen. Then open the app.</p><p class="small">Already installed? Close this and open The Vault from your home screen.</p>
@@ -42,7 +48,7 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 <div class="kicker">Welcome Home</div><h1>THE SANCTUM VAULT</h1><p class="line">Stop doing that shit to yourself, dahling.</p>
 <img id="monthImage" alt="This month in the Sanctum">
 <div class="card"><div class="kicker">Heard</div><p class="line">Sit. Breathe. I have got you for this minute.</p>
-<audio controls preload="metadata" playsinline style="margin-top:18px" src="audio/welcome.mp3"></audio>
+<div class="sleek"><button type="button">▶</button><div class="track"><div class="fill"></div></div><div class="time">0:00 / 0:00</div><audio preload="metadata" playsinline src="audio/welcome.mp3"></audio></div>
 <label>Tell me the real thing today</label><input id="realThing" placeholder="One sentence. No fine kak."><button class="btn" id="realThingBtn" style="width:100%">HEAR ME</button><p class="small" id="realThingMsg"></p></div>
 <div class="card" style="text-align:center"><div class="kicker">Held</div><p class="small">Press and hold. Stay with me for 60 seconds.</p><button class="btn" id="holdBtn" style="width:100%;touch-action:none">HOLD. I AM HERE.</button><p class="small" id="holdMsg"></p></div>
 <div class="card"><div class="kicker">Today's Card</div><p class="small">One card. Yours for today, dahling.</p><img id="dailyImg" alt="Today's card" style="width:100%;max-width:300px;display:none;margin:20px auto;border:1px solid #3a3222"><button class="btn" id="dailyBtn" style="width:100%">PULL MY CARD</button></div>
@@ -52,7 +58,7 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 <!-- VAULT: THE WORK -->
 <main class="page" id="page-vault"><div class="wrap"><div class="kicker">The Vault: The Work</div><h2 id="vaultTopic"></h2><p class="small">Write it plain. No one is grading your healing, dahling. Saved on this device.</p>
 <div class="card"><div class="kicker">Workbook</div><h2 style="font-size:32px" id="wbTitle"></h2><p class="small">Fillable PDF. Download it first, then open in Adobe Acrobat to type in it. Browser preview won't let you write.</p><a class="btn" id="wbOpen" target="_blank" rel="noopener">OPEN WORKBOOK</a><a class="btn ghost" id="wbDl" download>DOWNLOAD</a></div>
-<div class="card"><div class="kicker">Listen</div><h2 style="font-size:32px" id="audioTitle"></h2><p class="small">Monthly audio teaching on this month's theme. Listen here, or download and keep it.</p><audio id="audioPlayer" controls style="margin:20px 0"></audio><a class="btn ghost" id="audioDl" download style="margin-left:0">DOWNLOAD AUDIO</a></div>
+<div class="card"><div class="kicker">Listen</div><h2 style="font-size:32px" id="audioTitle"></h2><p class="small">Monthly audio teaching on this month's theme. Listen here, or download and keep it.</p><div class="sleek" style="margin:20px 0"><button type="button">▶</button><div class="track"><div class="fill"></div></div><div class="time">0:00 / 0:00</div><audio id="audioPlayer" preload="metadata" playsinline></audio></div><a class="btn ghost" id="audioDl" download style="margin-left:0">DOWNLOAD AUDIO</a></div>
 <div class="card"><div class="kicker">This Month's Cards</div><img id="cardsCover" alt="Open this month's cards" style="width:100%;max-width:340px;display:block;margin:20px 0;border:1px solid #3a3222;cursor:pointer"><button class="btn" id="cardsToggle">OPEN THE SET</button><div class="cards" id="cards" style="display:none"></div></div>
 <div class="card"><div class="kicker">Wallpaper</div><img id="wallpaperImg" alt="Wallpaper" style="width:100%;max-width:340px;display:block;margin:20px 0;border:1px solid #3a3222"><a class="btn" id="wallpaperDl" download>DOWNLOAD WALLPAPER</a></div>
 <div class="card"><div class="kicker">Your Birth Seal</div><p class="small">Enter your birthdate once. Your seal is yours.</p><label>Birthdate</label><input type="date" id="birthdate"><button class="btn" id="sealBtn">REVEAL MY SEAL</button><img id="sealImg" alt="Your Birth Seal" style="width:100%;max-width:340px;display:none;margin:20px 0;border:1px solid #3a3222"><p class="small" id="sealMsg"></p><a class="btn" id="sealDl" download style="display:none">DOWNLOAD MY SEAL</a></div>
@@ -76,7 +82,14 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 
 <div id="lightbox"><img alt="Card"></div>
 <nav class="bottom"><button data-nav="key" class="active">KEY</button><button data-nav="vault">VAULT</button><button data-nav="shelf">SHELF</button><button data-nav="you">YOU</button></nav>
-<script src="config.js"></script>
+<script src="config.js">document.querySelectorAll(".sleek").forEach(p=>{
+ const a=p.querySelector("audio"),b=p.querySelector("button"),t=p.querySelector(".track"),f=p.querySelector(".fill"),tm=p.querySelector(".time");
+ const fmt=s=>isNaN(s)?"0:00":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ b.onclick=()=>{document.querySelectorAll(".sleek audio").forEach(x=>{if(x!==a)x.pause()});a.paused?a.play():a.pause()};
+ a.onplay=()=>b.textContent="❚❚";a.onpause=a.onended=()=>b.textContent="▶";
+ a.ontimeupdate=a.onloadedmetadata=()=>{f.style.width=(a.duration?a.currentTime/a.duration*100:0)+"%";tm.textContent=fmt(a.currentTime)+" / "+fmt(a.duration)};
+ t.onclick=e=>{const r=t.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};
+});</script>
 <script>
 const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
 const live=[...SANCTUM.months].filter(m=>m.key<=ym).pop()||SANCTUM.months[0];
