@@ -22,7 +22,7 @@ window.SANCTUM = {
       wallpaper: "images/wallpaper-january.jpg",
       workbook: "files/workbook-january.pdf",
       audio: "files/audio-january.mp3",
-      cardsCover: "images/cards/january-cover.jpg",
+      cardsCover:"images/cards-cover.jpg",
       cards: [
         "images/cards/january-1.jpg",
         "images/cards/january-2.jpg",
