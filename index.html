@@ -87,7 +87,7 @@ const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(
 const live=[...SANCTUM.months].filter(m=>m.key<=ym).pop()||SANCTUM.months[0];
 brand.textContent=SANCTUM.brand;vaultName.textContent=SANCTUM.vaultName;monthImage.src=live.image;vaultTopic.textContent=live.topic;price.textContent=SANCTUM.bookingPrice+" · 1:1";youStatus.textContent=live.label+" is open: "+live.topic;
 function checkGate(){if(localStorage.getItem("sanctum-code")===(SANCTUM.accessCode||"").toUpperCase())gate.style.display="none"}
-gateBtn.onclick=()=>{const v=gateInput.value.trim().toUpperCase();if(v===(SANCTUM.accessCode||"").toUpperCase()){localStorage.setItem("sanctum-code",v);gate.style.display="none"}else gateMsg.textContent="That code isn't this month's. Check your email."};
+gateBtn.onclick=async()=>{const v=gateInput.value.trim().toUpperCase();if(!v)return;gateMsg.textContent="Checking, dahling...";let ok=v===(SANCTUM.accessCode||"").toUpperCase();try{const r=await fetch("https://ffjlnzvmzmsafzfbhcwh.supabase.co/rest/v1/rpc/check_vault_code",{method:"POST",headers:{"apikey":"sb_publishable_PZ__mkcF5ddkQ96es8uFvQ_8SL0mYPl","Authorization":"Bearer sb_publishable_PZ__mkcF5ddkQ96es8uFvQ_8SL0mYPl","Content-Type":"application/json"},body:JSON.stringify({p_code:v})});if(r.ok)ok=await r.json()}catch(e){}if(ok){localStorage.setItem("sanctum-code",v);gate.style.display="none";gateMsg.textContent=""}else gateMsg.textContent="That code isn't active. Check your email, dahling."};
 gateInput.addEventListener("keydown",e=>{if(e.key==="Enter")gateBtn.onclick()});checkGate();
 const isApp=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(isApp||location.search.includes("kj=1")){gateCode.hidden=false;gateInstallWrap.hidden=true}
