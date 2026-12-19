@@ -32,7 +32,8 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 .monthRow{border-top:1px solid var(--line);padding:16px 0}.monthRow h2{font-size:28px;margin:6px 0}
 </style></head><body>
 <div id="gate"><div class="box"><div class="kicker">Ancient Truths Sanctum</div><h1 style="font-size:48px">THE SANCTUM VAULT</h1><p class="line">Members only, dahling.</p>
-<div id="gateInstallWrap"><p class="small">Step 1: Download the app.<br>Step 2: Open it from your home screen and enter your code there.</p><button class="btn" id="gateInstall" hidden style="width:100%">DOWNLOAD THE APP</button><p class="small" id="gateIos" hidden>iPhone: tap Share, then Add to Home Screen. Then open the app.</p><p class="small">Already installed? Close this and open The Vault from your home screen.</p></div>
+<div id="gateInstallWrap"><p class="small">Step 1: Download the app.<br>Step 2: Open it from your home screen and enter your code there.</p><button class="btn" id="gateInstall" hidden style="width:100%">DOWNLOAD THE APP</button><p class="small" id="gateIos" hidden>iPhone: tap Share, then Add to Home Screen. Then open the app.</p><p class="small">Already installed? Close this and open The Vault from your home screen.</p>
+<button class="btn ghost" id="gateUseBrowser" style="width:100%;margin-left:0">I HAVE MY CODE — ENTER HERE</button></div>
 <div id="gateCode" hidden><input id="gateInput" placeholder="THIS MONTH'S CODE" autocomplete="off"><button class="btn" id="gateBtn" style="width:100%">ENTER</button></div><p class="small" id="gateMsg"></p></div></div>
 <header><b id="brand"></b><span id="vaultName"></span></header>
 
@@ -41,7 +42,7 @@ nav.bottom button{background:none;border:0;padding:18px 0 16px;color:var(--dim);
 <div class="kicker">Welcome Home</div><h1>THE SANCTUM VAULT</h1><p class="line">Stop doing that shit to yourself, dahling.</p>
 <img id="monthImage" alt="This month in the Sanctum">
 <div class="card"><div class="kicker">Heard</div><p class="line">Sit. Breathe. I have got you for this minute.</p>
-<audio controls style="margin-top:18px" src="audio/welcome.mp3" onerror="this.style.display='none'"></audio>
+<audio controls preload="metadata" playsinline style="margin-top:18px" src="audio/welcome.mp3"></audio>
 <label>Tell me the real thing today</label><input id="realThing" placeholder="One sentence. No fine kak."><button class="btn" id="realThingBtn" style="width:100%">HEAR ME</button><p class="small" id="realThingMsg"></p></div>
 <div class="card" style="text-align:center"><div class="kicker">Held</div><p class="small">Press and hold. Stay with me for 60 seconds.</p><button class="btn" id="holdBtn" style="width:100%;touch-action:none">HOLD. I AM HERE.</button><p class="small" id="holdMsg"></p></div>
 <div class="card"><div class="kicker">Today's Card</div><p class="small">One card. Yours for today, dahling.</p><img id="dailyImg" alt="Today's card" style="width:100%;max-width:300px;display:none;margin:20px auto;border:1px solid #3a3222"><button class="btn" id="dailyBtn" style="width:100%">PULL MY CARD</button></div>
@@ -85,6 +86,8 @@ gateBtn.onclick=()=>{const v=gateInput.value.trim().toUpperCase();if(v===(SANCTU
 gateInput.addEventListener("keydown",e=>{if(e.key==="Enter")gateBtn.onclick()});checkGate();
 const isApp=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(isApp||location.search.includes("kj=1")){gateCode.hidden=false;gateInstallWrap.hidden=true}
+  gateUseBrowser.onclick=()=>{gateCode.hidden=false;gateInstallWrap.hidden=true;gateInput.focus()};
+if(/TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent))gateMsg.textContent="Open this in Safari or Chrome to download the app. Or tap I HAVE MY CODE to enter here.";
 function go(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+name));document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));location.hash=name;window.scrollTo({top:0})}
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>go(b.dataset.nav));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 go(["key","vault","shelf","you"].includes(location.hash.slice(1))?location.hash.slice(1):"key");
