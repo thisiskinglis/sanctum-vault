@@ -130,6 +130,7 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)gateIos.hidden=false;
 gateInstall.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;gateInstall.hidden=true}else gateMsg.textContent="Open this link in normal Chrome (not incognito), or on your phone, to download the app."};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(reg=>reg.update());let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;location.reload()})}
+fetch("https://ffjlnzvmzmsafzfbhcwh.supabase.co/rest/v1/vault_content?month_key=eq."+ym+"&select=config",{headers:{"apikey":"sb_publishable_PZ__mkcF5ddkQ96es8uFvQ_8SL0mYPl","Authorization":"Bearer sb_publishable_PZ__mkcF5ddkQ96es8uFvQ_8SL0mYPl"}}).then(r=>r.json()).then(rows=>{if(!rows.length)return;const c=rows[0].config;if(c.topic)vaultTopic.textContent=c.topic;if(c.letter)letterText.textContent=c.letter;if(c.image)monthImage.src=c.image;if(c.audio){audioPlayer.src=c.audio;audioDl.href=c.audio}}).catch(()=>{});
 document.querySelectorAll(".sleek").forEach(p=>{
  const a=p.querySelector("audio"),b=p.querySelector("button"),t=p.querySelector(".track"),f=p.querySelector(".fill"),tm=p.querySelector(".time");
  const fmt=s=>isNaN(s)?"0:00":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
