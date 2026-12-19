@@ -100,7 +100,7 @@ cards.innerHTML=(live.cards||[]).map((c,i)=>`<img src="${c}" alt="Card ${i+1}" o
 cards.querySelectorAll("img").forEach(img=>img.onclick=()=>{lightbox.querySelector("img").src=img.src;lightbox.classList.add("on")});lightbox.onclick=()=>lightbox.classList.remove("on");
 if(live.wallpaper){wallpaperImg.src=live.wallpaper;wallpaperDl.href=live.wallpaper}wallpaperImg.onerror=()=>{wallpaperImg.style.display="none";wallpaperDl.textContent="WALLPAPER NOT FOUND: "+live.wallpaper};
 wbTitle.textContent=live.label+" Workbook";if(live.workbook){wbOpen.href=live.workbook;wbDl.href=live.workbook}
-if(live.cards&&live.cards[0])cardsCover.src=live.cards[0];
+cardsCover.src=live.cardsCover||(live.cards&&live.cards[0])||live.image;
 function toggleCards(){const open=cards.style.display!=="none";cards.style.display=open?"none":"grid";cardsToggle.textContent=open?"OPEN THE SET":"CLOSE THE SET"}
 cardsCover.onclick=toggleCards;cardsToggle.onclick=toggleCards;
 audioTitle.textContent=live.label+" Audio: "+live.topic;if(live.audio){audioPlayer.src=live.audio;audioDl.href=live.audio}
